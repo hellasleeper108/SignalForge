@@ -1,0 +1,29 @@
+[package]
+name = "signalforge"
+version = "0.1.0"
+description = "SignalForge local-first OSINT workstation"
+authors = ["SignalForge"]
+edition = "2021"
+
+[lib]
+name = "signalforge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+rusqlite = { version = "0.35", features = ["bundled", "chrono"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+uuid = { version = "1", features = ["v4", "serde"] }
