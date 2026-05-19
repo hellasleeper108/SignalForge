@@ -4,6 +4,8 @@ SignalForge is a local-first OSINT investigation workstation for graph-centric r
 
 The MVP includes a Tauri v2 desktop shell, React/TypeScript frontend, Rust command backend, SQLite persistence, sample case data, Cytoscape graph visualization, MapLibre geospatial view, timeline/evidence/notebook views, local transform scaffolding, search, and an Ollama-ready AI investigator panel.
 
+![SignalForge investigation graph](docs/assets/signalforge-workstation.jpg)
+
 ## Current MVP Surface
 
 - Case management with seeded local investigation data.
