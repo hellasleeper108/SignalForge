@@ -18,6 +18,17 @@ The MVP includes a Tauri v2 desktop shell, React/TypeScript frontend, Rust comma
 - Transform adapter boundary for SpiderFoot, theHarvester, Sherlock, Holehe, Amass, Shodan, Censys, Whois, DNS, reverse DNS, SSL, and Wayback integrations.
 - Browser-preview fallback data so the frontend can be inspected before launching Tauri.
 
+## Phase 2 Intelligence Engine
+
+- Async Rust transform registry with structured metadata, progress events, evidence output, timeline output, and feed output.
+- Initial transform set for username, email, DNS, reverse DNS, Whois, SSL, ASN, GeoIP, Wayback, and Shodan/Censys credential-boundary enrichment.
+- Drag/drop evidence ingestion for local file bytes with SHA-256 hashing, text extraction, parser boundaries for OCR/PDF/archive, observable extraction, review-required suggested entities, timeline events, and local embeddings.
+- Persistent intelligence feed for transform activity, discoveries, evidence ingestion, graph changes, and alerts.
+- Structured AI investigator output with confidence, citations, hypotheses, and next steps.
+- Advanced search across entities, evidence, feed, timeline, metadata, and local deterministic semantic matches.
+- Plugin manifest system for transforms, evidence parsers, exporters, and AI providers.
+- Case export boundary for Markdown and JSON reports.
+
 ## Repository Layout
 
 ```text

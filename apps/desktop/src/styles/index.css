@@ -149,8 +149,13 @@ dd { margin: 0 0 5px; word-break: break-word; }
 .feed-row strong, .feed-row span { display: block; font-size: 12px; }
 .feed-row span { color: #8ca8b5; margin: 2px 0 6px; }
 .feed-row i { height: 3px; }
+.feed-row.persisted strong { color: #19f2b4; }
+.plugin-strip { margin-top: 10px; display: flex; align-items: center; gap: 7px; color: #8fefff; font-size: 12px; border-top: 1px solid rgba(33,212,253,.12); padding-top: 10px; }
 .ai-panel button { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 0; }
 .ai-panel p { color: #a8c4cf; font-size: 13px; line-height: 1.45; }
+.ai-detail { display: grid; gap: 6px; color: #8ca8b5; font-size: 12px; }
+.ai-detail b { color: #dffcff; font-weight: 500; }
+.ai-panel code { display: block; color: #19f2b4; font-size: 11px; margin-top: 8px; word-break: break-all; }
 
 .timeline-band { position: relative; height: 280px; margin-top: 16px; border: 1px solid rgba(33,212,253,.14); background: linear-gradient(90deg, transparent 0 9%, rgba(33,212,253,.08) 10%, transparent 11%); }
 .timeline-band:before { content: ""; position: absolute; left: 5%; right: 5%; top: 50%; height: 1px; background: #2a6a7d; }
@@ -162,6 +167,9 @@ dd { margin: 0 0 5px; word-break: break-word; }
 
 .map-canvas { height: calc(100% - 28px); margin-top: 10px; border: 1px solid rgba(33,212,253,.14); filter: hue-rotate(130deg) saturate(.74) brightness(.68); }
 .evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+.evidence-ingest { width: 100%; margin-top: 10px; min-height: 74px; display: grid; grid-template-columns: 24px 1fr; align-items: center; text-align: left; column-gap: 10px; border-style: dashed; }
+.evidence-ingest strong, .evidence-ingest span { display: block; }
+.evidence-ingest span { grid-column: 2; color: #86a7b3; font-size: 12px; }
 .evidence-card { min-height: 170px; display: grid; gap: 8px; align-content: start; }
 .evidence-card p { color: #b8d8df; font-size: 13px; line-height: 1.35; }
 .evidence-card code { display: flex; align-items: center; gap: 5px; color: #19f2b4; font-size: 11px; word-break: break-all; }

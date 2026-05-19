@@ -1,4 +1,4 @@
-import type { Evidence, GraphPayload, InvestigationCase, Relationship, Entity, TransformDefinition } from "@signalforge/shared";
+import type { Evidence, FeedEvent, GraphPayload, InvestigationCase, PluginManifest, Relationship, Entity, TimelineEvent, TransformDefinition } from "@signalforge/shared";
 
 export const sampleCase: InvestigationCase = {
   id: "case-shadow-harbor",
@@ -48,6 +48,37 @@ export const sampleEvidence: Evidence[] = [
   }
 ];
 
+export const sampleFeed: FeedEvent[] = [
+  {
+    id: "feed-seed",
+    case_id: sampleCase.id,
+    timestamp: new Date().toISOString(),
+    severity: "medium",
+    source: "sample-dataset",
+    event_type: "case-seed",
+    entity_id: "ent-domain",
+    title: "Seed investigation loaded",
+    message: "Shadow Harbor graph, evidence, and timeline are ready for enrichment.",
+    metadata: { seeded: true }
+  }
+];
+
+export const sampleTimeline: TimelineEvent[] = [
+  {
+    id: "tl-seed-cert",
+    case_id: sampleCase.id,
+    entity_id: "ent-event",
+    evidence_id: "ev-seed-note",
+    timestamp: "2026-04-21T08:22:00Z",
+    event_type: "ssl",
+    title: "Certificate renewed",
+    description: "Seed event linking blackquay.dev certificate renewal to archive evidence.",
+    confidence: 0.83,
+    source: "sample-dataset",
+    metadata: { seeded: true }
+  }
+];
+
 export const sampleGraph: GraphPayload = {
   case_data: sampleCase,
   entities: sampleEntities,
@@ -56,10 +87,24 @@ export const sampleGraph: GraphPayload = {
 };
 
 export const sampleTransforms: TransformDefinition[] = [
-  { id: "local.dns.resolve", name: "Resolve DNS", description: "Local DNS-style enrichment", input_types: ["Domain", "Website"], risk: "local" },
-  { id: "local.username.pivot", name: "Username Pivot", description: "Candidate account pivots", input_types: ["Username"], risk: "local" },
-  { id: "local.email.breach-hints", name: "Email Breach Hints", description: "Offline email pivots", input_types: ["Email"], risk: "local" },
-  { id: "local.infra.cert", name: "SSL Certificate Parse", description: "Certificate timeline extraction", input_types: ["Domain", "IP Address"], risk: "local" }
+  { id: "local.dns.resolve", name: "Resolve DNS", description: "Local DNS-style enrichment", input_types: ["Domain", "Website"], risk: "local", category: "Infrastructure", produces: ["IP Address"], requires_network: false },
+  { id: "local.username.pivot", name: "Username Pivot", description: "Candidate account pivots", input_types: ["Username"], risk: "local", category: "Identity", produces: ["Social Account"], requires_network: false },
+  { id: "local.email.breach-hints", name: "Email Breach Hints", description: "Offline email pivots", input_types: ["Email"], risk: "local", category: "Identity", produces: ["Domain"], requires_network: false },
+  { id: "local.infra.cert", name: "SSL Certificate Parse", description: "Certificate timeline extraction", input_types: ["Domain", "IP Address"], risk: "local", category: "Infrastructure", produces: ["Event"], requires_network: false }
+];
+
+export const samplePlugins: PluginManifest[] = [
+  {
+    id: "plugin.ai.ollama",
+    name: "Ollama Provider",
+    version: "0.1.0",
+    description: "Local chat and embedding provider",
+    capability: "ai-provider",
+    risk: "local-service",
+    manifest: { endpoint: "http://127.0.0.1:11434" },
+    enabled: true,
+    created_at: new Date().toISOString()
+  }
 ];
 
 function entity(id: string, entity_type: Entity["entity_type"], label: string, value: string, confidence: number, tags: string[]): Entity {

@@ -35,6 +35,20 @@ export function App() {
     queryFn: () => api.getCaseGraph(activeCaseId!),
     enabled: Boolean(activeCaseId)
   });
+  const feed = useQuery({
+    queryKey: ["feed", activeCaseId],
+    queryFn: () => api.listFeedEvents(activeCaseId!),
+    enabled: Boolean(activeCaseId)
+  });
+  const timeline = useQuery({
+    queryKey: ["timeline", activeCaseId],
+    queryFn: () => api.listTimelineEvents(activeCaseId!),
+    enabled: Boolean(activeCaseId)
+  });
+  const plugins = useQuery({
+    queryKey: ["plugins"],
+    queryFn: api.listPlugins
+  });
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -101,9 +115,9 @@ export function App() {
             >
               {!data && <div className="loading-grid"><FolderKanban /> Loading investigation matrix</div>}
               {data && activeView === "graph" && <GraphView graph={data} />}
-              {data && activeView === "timeline" && <TimelineView graph={data} />}
+              {data && activeView === "timeline" && <TimelineView graph={data} events={timeline.data ?? []} />}
               {data && activeView === "map" && <MapView graph={data} />}
-              {data && activeView === "evidence" && <EvidenceView evidence={data.evidence} entities={data.entities} />}
+              {data && activeView === "evidence" && <EvidenceView caseId={data.case_data.id} evidence={data.evidence} entities={data.entities} />}
               {data && activeView === "notebook" && <Notebook title={data.case_data.title} />}
             </motion.div>
           </AnimatePresence>
@@ -111,7 +125,7 @@ export function App() {
 
         <aside className="right-rail">
           {data && <Inspector graph={data} />}
-          {data && <IntelligenceFeed graph={data} />}
+          {data && <IntelligenceFeed graph={data} events={feed.data ?? []} plugins={plugins.data ?? []} />}
           {data && <AiPanel caseId={data.case_data.id} />}
         </aside>
       </main>

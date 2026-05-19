@@ -3195,8 +3195,11 @@ name = "signalforge"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "async-trait",
+ "base64 0.22.1",
  "chrono",
  "dirs",
+ "regex",
  "rusqlite",
  "serde",
  "serde_json",

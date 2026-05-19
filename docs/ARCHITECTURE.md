@@ -40,12 +40,18 @@ erDiagram
 
 ## Transform Runtime
 
-Initial local transforms are implemented in Rust as safe offline scaffolds:
+Phase 2 introduces a Rust transform trait and registry. Transforms are async, stream progress through Tauri events, can emit entities, relationships, evidence artifacts, timeline events, and feed events, and are applied through the SQLite store with provenance.
 
 - `local.dns.resolve`
 - `local.username.pivot`
 - `local.email.breach-hints`
 - `local.infra.cert`
+- `local.whois.lookup`
+- `local.reverse-dns`
+- `local.asn.lookup`
+- `local.ip.geo`
+- `local.archive.wayback`
+- `api.intel.boundary`
 
 Production adapters should be added behind the same interface and isolated by permission:
 
@@ -53,6 +59,23 @@ Production adapters should be added behind the same interface and isolated by pe
 - API adapters with keychain-backed secret lookup
 - Dockerized adapters for heavier tools
 - per-run source attribution and cache records
+
+```mermaid
+flowchart LR
+  Entity["Input Entity"] --> Registry["Transform Registry"]
+  Registry --> Runtime["Async Runtime"]
+  Runtime --> Progress["Progress Events"]
+  Runtime --> Output["Transform Output"]
+  Output --> Store["SQLite Store"]
+  Store --> Graph["Graph Delta"]
+  Store --> Feed["Intelligence Feed"]
+  Store --> Timeline["Timeline Events"]
+  Store --> Evidence["Evidence Locker"]
+```
+
+## Evidence Pipeline
+
+Evidence ingestion accepts browser-provided file bytes, hashes the content locally, extracts text for text/CSV/JSON/HTML files, records parser boundaries for PDF/OCR/archive workflows, detects common observables, creates review-required suggested entities, writes timeline/feed events, and stores a local deterministic embedding for semantic search. No cloud service is called by default.
 
 ## AI / Retrieval Plan
 
@@ -63,3 +86,9 @@ The AI layer should use:
 - sqlite-vec for embedded local-first vector search or Qdrant as an optional service.
 - Evidence/entity chunking with source attribution.
 - Prompt templates that produce hypotheses, pivots, summaries, and report sections without acting as a mascot.
+
+The current implementation provides a structured local `AiInsight` output with confidence, citations, hypotheses, and next steps. It is intentionally conservative: it does not create claims or mutate notes.
+
+## Plugin Boundary
+
+Plugins are represented by manifest records with capability, version, risk, permissions, and entry metadata. Built-ins seed manifests for Sherlock, Tesseract, and Ollama. Runtime sandboxing is expressed in the manifest now and should be enforced before live subprocess/network adapters are enabled.
